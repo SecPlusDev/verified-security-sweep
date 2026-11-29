@@ -190,6 +190,13 @@ scripts, stays served. The answer is the directory edition: the plugin folder wi
 `.github/scripts/build_directory_edition.py`, published on the `directory` branch, which holds
 nothing but that folder. The full edition stays on `main` and in the releases.
 
+The first directory edition, v1.4.4 (`directory` at `7088ae4`, built from `main` at `c35c5c3`),
+passed on 29 November: security scan passed; validation warned that `documentationUrl`,
+`privacyPolicyUrl` and `supportUrl` in `plugin.json` are not read by Claude Code
+(`UNKNOWN_KEY`, "the plugin directory reads it for the listing; no action needed"); the policy
+check noted that `icon.png` passed as a well-formed image without a code check
+(`ASSETS_PASSED_UNREAD`). Publishing was requested the same day and waits for a reviewer.
+
 Reading of the October probes: the rule reacts to code that visibly identifies passwords, keys and tokens, whether or
 not it reads any; vocabulary in comments alone does not clear it, moving the vocabulary into a
 data file and describing the code by what it does mechanically does. The behaviour is the same
@@ -354,7 +361,9 @@ it, credited in SKILL.md: the severity anchors with the high/medium discriminato
   after listing, 305 installs, 45 accounts active in 28 days (36 in 7), 58 uses, 50 invocations
   of the skill, 0 uninstalls, 0 errors in 25,268 loads across 13 Claude Code versions,
   directory rank 1,005. The largest install path is the directory's own suggestion in chat
-  (110), then the plugin page (102) and the desktop app's plugin browser (52).
+  (110), then the plugin page (102) and the desktop app's plugin browser (52). Through 27
+  November, still on v1.4.0: 776 installs, 91 accounts active in 28 days, 305 uses in 30 days,
+  directory rank 884.
 - A separate skill for mechanical guards, for people who build rather than verify. Until then
   `references/verify-fix.md` holds the base pattern.
 - `sweep_status.py` aggregating the calibration columns of the verification table.
