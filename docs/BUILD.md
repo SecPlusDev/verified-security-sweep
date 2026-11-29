@@ -151,7 +151,11 @@ python3 -m pytest tests/ -q
 CI rules: actions pinned by SHA, `permissions: contents: read`, pinned runner, no
 `pull_request_target`. The release job alone has `contents: write` and runs on `v*` tags. It
 rebuilds the `.skill` archive with fixed file order and timestamps, so the digest on the release
-page is reproducible from the tagged commit. `claude plugin validate` runs with the native Claude
+page is reproducible from the tagged commit with the same zlib as the runner's Python. A Python
+built with zlib-ng writes the same files in the same order with the same metadata but
+different deflate streams, so its archive has another digest (v1.4.4 built that way gave
+`def0ef63…`, all 15 entries identical once unpacked); compare the unpacked files then.
+`claude plugin validate` runs with the native Claude
 Code binary fetched from the npm registry as a version-pinned archive verified by SHA-256; no
 install script, no login.
 
@@ -306,7 +310,7 @@ Versions and digests remain verifiable; the cited development commits do not res
 | v1.4.1 | `f2699bd15effed0a8c30ea988386b62a854503ded1a23d7031b1c73e7528eb83` |
 | v1.4.2 | `d29921e6c8ee3be4d00a13145549ac1cda48342dafd75fd5be3c343c1a5b55c7` |
 | v1.4.3 | `327eeaa3fa1e5a0103f115f6120872a585b7c261a0c785473130ba311265cdd5` |
-| v1.4.4 | `def0ef63dc9f429b64b640df08aaea5b6fa992ce81deb10429b5d013ab0976b2` |
+| v1.4.4 | `b7cffcec42bee0f605c851198166afc168ac10652faa5a6a54855629da8ad2f0` |
 
 ### Related work, read
 
