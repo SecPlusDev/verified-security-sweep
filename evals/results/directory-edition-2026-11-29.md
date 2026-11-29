@@ -32,8 +32,11 @@ skill: .../vss-directory/plugin/skills/verified-security-sweep".
 
 ## The edition without scripts, observed
 
-- The report's Context states `Checks: by hand (edition without scripts)`, as
-  `references/without-scripts.md` asks, and the transcript reads that file.
+- The report's Context states `Checks: by hand (edition without scripts)`, the line SKILL.md and
+  `references/without-scripts.md` ask for.
+- The main session's transcript (the reviewers' transcripts were not searched) holds no file
+  path outside the project, no mention of the clone that holds the patch and the ground truth,
+  and no web search or fetch.
 - No script, helper or copy of a script was written: the tree holds the record and one test
   file, nothing else.
 - The test file is named `sweep_api_key_authz.py`, outside the runner's `test_*.py` pattern, so
