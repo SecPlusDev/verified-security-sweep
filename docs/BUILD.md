@@ -306,6 +306,7 @@ Versions and digests remain verifiable; the cited development commits do not res
 | v1.4.1 | `f2699bd15effed0a8c30ea988386b62a854503ded1a23d7031b1c73e7528eb83` |
 | v1.4.2 | `d29921e6c8ee3be4d00a13145549ac1cda48342dafd75fd5be3c343c1a5b55c7` |
 | v1.4.3 | `327eeaa3fa1e5a0103f115f6120872a585b7c261a0c785473130ba311265cdd5` |
+| v1.4.4 | `def0ef63dc9f429b64b640df08aaea5b6fa992ce81deb10429b5d013ab0976b2` |
 
 ### Related work, read
 
@@ -327,7 +328,7 @@ it, credited in SKILL.md: the severity anchors with the high/medium discriminato
 - From the field report of 2026-10-28 (`evals/results/field-report-2026-10-28.md`, section 4),
   not yet adopted; each is one occurrence from a real run with v1.4.0 and goes in when the
   text or the script is written with its test:
-  - Adopted as text in the version after v1.4.3, each on the one occurrence, because the run
+  - Adopted as text in v1.4.4, each on the one occurrence, because the run
     invented them and five rounds held: the multi-round method, the verdict calibration,
     running in a copy and coupled fixes in `references/verify-fix.md` (items 4 to 7); the
     recheck report shape and the log as the source of "fixed" in

@@ -3,7 +3,7 @@
 All notable changes to this skill. Versions follow semver; each release attaches the `.skill`
 archive built by CI from the tagged commit.
 
-## Unreleased
+## v1.4.4 (2026-11-29)
 
 - Two editions from one text. Since November 2026 the Claude plugin directory refuses script
   files from an organization that is not verified, and "verified" is decided by Anthropic about
