@@ -213,7 +213,12 @@ def shapes_in(line: str, objects: GitObjects, in_tests: bool = False) -> list[tu
     m = cc.ASSIGN_RE.match(line) if not in_tests else None
     if m:
         value = m.group(2).strip().rstrip(",;").strip()
-        if value and not cc.LITERAL_RE.search(value) and not re.search(r"\s", value):
+        if (
+            value
+            and not cc.LITERAL_RE.search(value)
+            and not re.search(r"\s", value)
+            and not cc.CALL_RE.match(value.rstrip("`"))
+        ):
             name = cc.NAME_RE.search(m.group(1))
             add(f"value after `{name.group(0) if name else 'name'}`", value.rstrip("`)"))
     for m in INLINE_ASSIGN_RE.finditer(line) if not in_tests else ():

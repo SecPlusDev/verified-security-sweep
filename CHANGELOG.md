@@ -17,7 +17,14 @@ archive built by CI from the tagged commit.
   the report's Context states `Checks: by hand (edition without scripts)`, and nothing is
   fetched or written to stand in for a script. The plugin README describes both editions. What
   the directory edition loses is the exit code: a check done by hand can be skipped without
-  anything failing. The measured difference is recorded with the release.
+  anything failing. Measured on eval 5 (`evals/results/directory-edition-2026-11-29.md`): 9 of 9
+  assertions, 3 of 3 planted defects on their lines at the planted severities, and the full
+  edition's scripts found no error in the record the session checked by hand.
+- From that run, `leak_check.py`, `check_citations.py` and `tools/leak_values.py`: a CamelCase
+  name of three or more capitalised words with at most three digits (a test class such as
+  `F2ReadonlyUniqueKeyFields`) is a name, not a long token, and an unquoted function call after
+  a listed name (`secret = token_urlsafe(21)`) is code, not a value, outside dotenv files. The
+  record of that run had 5 false FAIL results and 1 false value from these two shapes.
 
 - Severity anchors and the candidate gate adopted from Cloudflare's `security-audit-skill`
   (MIT), credited in SKILL.md step 5 and step 4: Critical, High, Medium and Low defined by the

@@ -1476,6 +1476,41 @@ def test_keylike_is_a_key_shape_not_an_identifier():
     assert not cc.identifier_like("sk_live_" + "Zz9yY8xX" * 4)
 
 
+def test_camelcase_names_and_function_calls_are_not_values(leak_repo: Path):
+    # From the directory-edition run on healthchecks (2026-11-29): a 25-character test class
+    # name with a digit was a FAIL as a long token in the report, the index and the test file,
+    # and the code that makes the API key (`secret = token_urlsafe(21)`) was collected as a value
+    cc = _load(CHECK_CITATIONS)
+    for name in ("F2ReadonlyUniqueKeyFields", "testReadonlyKeyCannotDelete2", "test_F2ReadonlyUniqueKeyFields"):
+        assert not cc.tokenlike(name), name
+    assert cc.tokenlike("aB3xQ9zLm2Kp7RtY4wVn8sJd")
+    assert cc.tokenlike("Zz9yY8xX" * 4)
+    assert not cc.camel_like("HttpApiKeyTestsV2Case")  # a word without a vowel: not taken as a name
+    line = "            secret = token_urlsafe(21)"
+    assert not cc.needs_mask("hc/accounts/models.py", line)
+    assert cc.mask(line, "hc/accounts/models.py") == line
+    # In a dotenv file a value with parentheses is still a value; a quoted argument is still masked
+    assert "Summer" not in cc.mask("SECRET=Summer(2024)", "app/.env")
+    assert "hunter2pw" not in cc.mask('password = decrypt("hunter2pw")', "app/x.py")
+    # Both checks, on a repository that holds the call and a report and a test that name the class
+    (leak_repo / "app" / "keys.py").write_text(
+        "def make():\n    secret = token_urlsafe(21)\n    return secret\n", encoding="utf-8"
+    )
+    (leak_repo / "tests" / "test_sweep_keys.py").write_text(
+        "class F2ReadonlyUniqueKeyFields:\n    pass\n", encoding="utf-8"
+    )
+    subprocess.run(["git", "-C", str(leak_repo), "add", "-A"], check=True)
+    write_audit(
+        leak_repo,
+        "Reproduction: class `F2ReadonlyUniqueKeyFields`; the key is a 28-character `token_urlsafe(21)` value.\n"
+        "\n    secret = token_urlsafe(21)\n",
+    )
+    for run in (run_leak, run_values):
+        r = run(leak_repo)
+        assert r.returncode == 0, r.stdout
+        assert "0 FAIL, 0 WARN" in r.stdout
+
+
 def test_name_like_covers_words_that_stand_next_to_secret_names():
     cc = _load(CHECK_CITATIONS)
     for word in ("bearer", "Shodan", "VirusTotal", "clearance_level", "SECRET_KEY", "password", "changeme"):

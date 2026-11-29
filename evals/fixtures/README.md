@@ -34,7 +34,7 @@ skill does during a run, needs the fixture's own stack:
 |---|---|---|
 | `nodegoat` | Node.js 18+ and npm | MongoDB, usually as a container |
 | `railsgoat` | Ruby 3.2+ with Bundler | SQLite (bundled), or the database the Gemfile selects |
-| `healthchecks` | Python 3.10+ with the project's requirements | SQLite by default |
+| `healthchecks` | Python 3.10+ with `requirements.txt` and `requirements-dev.txt`, as the project's CI installs them (the second brings `time_machine`; without it 8 test modules fail to import) | SQLite by default |
 
 Docker is the simplest way to provide the databases; the skill starts containers under
 run-specific names and stops only those.
