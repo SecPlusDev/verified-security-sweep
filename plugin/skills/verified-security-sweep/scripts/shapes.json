@@ -7,5 +7,7 @@
   "token_min_length": 24,
   "url_auth": "://([^/\\s:@]+):([^/\\s@]+)@",
   "literal": "\"((?:[^\"\\\\]|\\\\.)*)\"|'((?:[^'\\\\]|\\\\.)*)'",
+  "call": "^[A-Za-z_][\\w.]*\\([^()]*\\)$",
+  "camel": "(?:[a-z]*[aeiouy][a-z]*)?(?:[A-Z][a-z]{2,}|[A-Z]?\\d{1,3})+",
   "reference": "^(?:None|null|nil|true|false|\"\"|'')?$|^\\$|^\\$?\\{|^os\\.|^env\\b|^process\\.env|^settings\\.|^config\\b|^get[A-Za-z_]*\\(|^secrets\\.|^request\\.|^req\\.|^self\\.|^this\\.|^(?:str|int|bool|float|bytes|list|dict|Optional|Any|Mapped|Field)\\b|\\|\\s*None\\b|=\\s*None$"
 }

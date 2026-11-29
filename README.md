@@ -64,6 +64,10 @@ Across the evaluation rounds ([`evals/results/`](evals/results/)):
   listing, the copy matched the v1.4.0 release file for file and by archive digest, and a run on
   it passed 9 of 9 checks with the three planted defects on their lines
   (`evals/results/install-directory-2026-10-16.md`).
+- **Directory edition:** the edition with no script, on the same planted-defects fixture,
+  passed 9 of 9 checks with the three planted defects on their lines; the report stated that
+  its checks were done by hand, and the full edition's scripts found no error in the record
+  afterwards (`evals/results/directory-edition-2026-11-29.md`).
 - **Real code, twice:** two runs on codebases that are not fixtures, reviewed with
   `evals/real-code-rubric.md` by their owner, who is also this skill's author. A parked
   personal project: 2 confirmed findings, both judged real, 9 dismissed candidates with sound
@@ -213,7 +217,8 @@ The directory serves a different edition from the releases. Since November 2026 
 script files only from verified organizations, and this publisher is not one, so the edition
 built for it is the same skill text and references with no script (the `directory` branch, built
 by `.github/scripts/build_directory_edition.py`): Claude does every check by hand, following
-`references/without-scripts.md`, and the report says so. The
+`references/without-scripts.md`, and the report says so; on the planted-defects evaluation it
+passed the same 9 checks as the full edition (`evals/results/directory-edition-2026-11-29.md`). The
 [releases](https://github.com/SecPlusDev/verified-security-sweep/releases) and this repository
 carry the full edition, with the six scripts that make those checks mechanical. As of 20
 November 2026 the directory still serves v1.4.0 (published 16 October, with five scripts,

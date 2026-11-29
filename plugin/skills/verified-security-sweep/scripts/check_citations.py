@@ -96,6 +96,11 @@ LITERAL_RE = re.compile(SHAPES["literal"])
 ASSIGN_RE = re.compile(r"(?i)^(\s*[\w.\[\]\"'-]*" + NAME_WORDS + r"[\w.\[\]\"'-]*\s*[=:]\s*)(.*)$")
 # Values that reference configuration rather than hold it, left unmasked.
 REFERENCE_RE = re.compile(SHAPES["reference"])
+# A whole function call (`token_urlsafe(21)`, `os.urandom(32)`): code that makes a value, not a
+# value. Applied outside dotenv files only; a quoted argument is still masked on its own.
+CALL_RE = re.compile(SHAPES["call"])
+# A CamelCase name (`F2ReadonlyUniqueKeyFields`, a test class); camel_like() adds the counts.
+CAMEL_RE = re.compile(SHAPES["camel"])
 MASK = SHAPES["mask"]
 
 
@@ -132,9 +137,29 @@ def identifier_like(token: str) -> bool:
     if re.search(r"\d{4}-\d{2}-\d{2}", token):
         return True
     segments = [s for s in re.split(r"[-_/.:]", token) if s]
-    if len(segments) < 2:
+    if len(segments) == 1:
+        return camel_like(segments[0])
+    if not segments:
         return False
-    return all(re.fullmatch(r"[A-Za-z]+|\d+|[A-Z]+\d{1,3}|[a-z]+\d{1,3}", s) for s in segments)
+    return all(
+        re.fullmatch(r"[A-Za-z]+|\d+|[A-Z]+\d{1,3}|[a-z]+\d{1,3}", s) or camel_like(s) for s in segments
+    )
+
+
+def camel_like(token: str) -> bool:
+    """A CamelCase name: three or more capitalised words of three letters or more, each with a
+    vowel, an optional lowercase word in front, and at most three digits (`F2ReadonlyUniqueKeyFields`,
+    a test class from an evaluation run). Measured on random strings of the token alphabet: none
+    of a million at 24 characters has this shape. A phrase of ordinary capitalised words has it,
+    and the shape check does not see that kind of value anyway."""
+    if not CAMEL_RE.fullmatch(token):
+        return False
+    words = re.findall(r"[A-Z][a-z]{2,}", token)
+    return (
+        len(words) >= 3
+        and all(re.search(r"[aeiouy]", w) for w in words)
+        and len(re.findall(r"\d", token)) <= 3
+    )
 
 
 def name_like(value: str) -> bool:
@@ -195,7 +220,7 @@ def needs_mask(path: str, text: str) -> bool:
     m = ASSIGN_RE.match(text)
     if m:
         value = m.group(2).strip().rstrip(",;")
-        return bool(value) and not REFERENCE_RE.match(value)
+        return bool(value) and not REFERENCE_RE.match(value) and not CALL_RE.match(value)
     return False
 
 
@@ -217,7 +242,12 @@ def mask(text: str, path: str = "") -> str:
     if m:
         value = m.group(2)
         core = value.strip().rstrip(",;")
-        if core and "<masked" not in core and not REFERENCE_RE.match(core):
+        if (
+            core
+            and "<masked" not in core
+            and not REFERENCE_RE.match(core)
+            and not (CALL_RE.match(core) and not is_dotenv(path))
+        ):
             out = m.group(1) + value.replace(core, MASK.format(n=len(core)), 1)
     out = URL_AUTH_RE.sub(lambda m: f"://{m.group(1)}:{MASK.format(n=len(m.group(2)))}@", out)
     out = TOKEN_RE.sub(lambda m: MASK.format(n=len(m.group(0))) if tokenlike(m.group(0)) else m.group(0), out)

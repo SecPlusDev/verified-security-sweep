@@ -140,7 +140,9 @@ def collect(root: Path, files: list[str]) -> dict[str, str]:
                 m = cc.ASSIGN_RE.match(line)
                 if m:
                     core = m.group(2).strip().rstrip(",;")
-                    if core and not cc.LITERAL_RE.search(core):
+                    # A function call makes the value at run time (`token_urlsafe(21)`); the
+                    # call is code, not a value, and a quoted argument is collected above
+                    if core and not cc.LITERAL_RE.search(core) and not cc.CALL_RE.match(core):
                         add(core, f"{rel}:{n}")
     return found
 
