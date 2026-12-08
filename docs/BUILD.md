@@ -195,7 +195,17 @@ passed on 29 November: security scan passed; validation warned that `documentati
 `privacyPolicyUrl` and `supportUrl` in `plugin.json` are not read by Claude Code
 (`UNKNOWN_KEY`, "the plugin directory reads it for the listing; no action needed"); the policy
 check noted that `icon.png` passed as a well-formed image without a code check
-(`ASSETS_PASSED_UNREAD`). Publishing was requested the same day and waits for a reviewer.
+(`ASSETS_PASSED_UNREAD`). Publishing was requested the same day and waited for a reviewer.
+
+On 7 December a scheduled re-check refused the same commit, unreviewed, under the same rule
+with new text: "Remove files that Claude Code can load as settings, a command, or an agent".
+A manual re-check on 8 December repeated it. The version page names no file; validating a
+new submission of the same repository, folder and branch does, without submitting anything:
+`references/stack-probes.md`. That file is `grep` commands per stack, and their `$f`, `${...}`
+and `@PreAuthorize` read to the rule as command syntax. Among the remedies the rule lists is a
+name ending in `.txt`. A probe branch with only the rename (`fde05ad`) passed validation, 7
+checks, no blocking finding, so v1.4.5 ships the file as `stack-probes.txt` in both editions.
+The appeal the portal offers, once per version, was not used.
 
 Reading of the October probes: the rule reacts to code that visibly identifies passwords, keys and tokens, whether or
 not it reads any; vocabulary in comments alone does not clear it, moving the vocabulary into a

@@ -3,6 +3,16 @@
 All notable changes to this skill. Versions follow semver; each release attaches the `.skill`
 archive built by CI from the tagged commit.
 
+## v1.4.5 (2026-12-08)
+
+- `references/stack-probes.md` is now `references/stack-probes.txt`, same content. On 7 December
+  a scheduled re-check of the directory refused v1.4.4, nine days after passing it and before a
+  reviewer had seen it: the file rule now also refuses a Markdown file that Claude Code could
+  load "as settings, a command, or an agent", and the `grep` probes, with their `$f`, `${...}`
+  and `@PreAuthorize`, read to it as command syntax. The rule's own text accepts the file under
+  a name ending in `.txt`; a probe branch with only that change passed validation with no
+  blocking finding. No other change to either edition.
+
 ## v1.4.4 (2026-11-29)
 
 - Two editions from one text. Since November 2026 the Claude plugin directory refuses script

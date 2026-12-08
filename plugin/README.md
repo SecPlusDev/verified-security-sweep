@@ -84,7 +84,7 @@ directory edition those checks are reading plus read-only `git` commands, and no
   sources; it prints shapes, lengths and masked context, never a value, and writes nothing.
 - No script opens a network connection, and all use only the Python standard library. Apart
   from the recheck log, they write no files.
-- **Runs** read-only `grep` searches from `references/stack-probes.md` to find places to read.
+- **Runs** read-only `grep` searches from `references/stack-probes.txt` to find places to read.
 - **Writes** only under `docs/audits/` and in the target project's test folders. Fixes, changes to
   the rules file and any other edit are written in the report as proposals, never applied. It
   does not commit and does not run mutating git commands.
