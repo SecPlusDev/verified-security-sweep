@@ -35,7 +35,7 @@ team's normal change process (branch, PR, review); never fix-and-commit from ins
 | A fix is written and about to be committed | `references/verify-fix.md` |
 | Choosing the next zone to sweep | `references/lenses.md` (zones and their observed yield) |
 | Setting up `docs/audits/` for the first time | the bootstrap section below |
-| Quick probes for a specific stack | `references/stack-probes.md` |
+| Quick probes for a specific stack | `references/stack-probes.txt` |
 | `scripts/` is not next to this file | `references/without-scripts.md` (every check, by hand) |
 
 Requirements: `git` on the path and Python 3.9 or newer for the six scripts in `scripts/`
@@ -120,7 +120,7 @@ false "clean".
 Record the branch and whether there is a diff against the main branch. For a feature branch,
 check whether changed controllers or routes have an untouched spec (drift candidate).
 
-Run the stack's quick probes (`references/stack-probes.md`), or derive equivalents from the
+Run the stack's quick probes (`references/stack-probes.txt`), or derive equivalents from the
 project's rules file. These greps are **signal, not the report**: a hit is a place to read, not a
 finding. Run `python3 ${CLAUDE_SKILL_DIR}/scripts/sweep_status.py` to see which registry zones
 are stale.
