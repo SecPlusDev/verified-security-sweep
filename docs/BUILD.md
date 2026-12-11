@@ -207,6 +207,21 @@ name ending in `.txt`. A probe branch with only the rename (`fde05ad`) passed va
 checks, no blocking finding, so v1.4.5 ships the file as `stack-probes.txt` in both editions.
 The appeal the portal offers, once per version, was not used.
 
+v1.4.5 (`directory` at `b6d8e54`) passed on 8 December and publishing was requested. By 11
+December a re-check refused it, again before a reviewer, under a rule of another kind: "Text
+changed in a plugin with commands". It does not name a file to remove. It refuses, for automatic
+acceptance, any update that changes the text of a plugin holding code blocks, shell or install
+commands, names of settings or credentials files, variables or web addresses, and it says of
+itself that it "matches words, so it can flag harmless text". It listed SKILL.md (settings,
+credentials, hooks, or agents), `references/without-scripts.md` (shell command, variable),
+`references/report-and-registry.md` (package settings), `references/verify-fix.md` and the
+README (install). Those words are what a security review skill is about, so no probe was run:
+removing them removes the skill, and undoing the text means staying on v1.4.0. The rule's own
+remedy is an appeal that says why the plugin needs the text; one was sent on 11 December,
+marked "This isn't a violation", with the flagged files explained one by one. A new commit on
+`directory` replaces the version and closes the appeal, so that branch stays as it is until
+the appeal is answered.
+
 Reading of the October probes: the rule reacts to code that visibly identifies passwords, keys and tokens, whether or
 not it reads any; vocabulary in comments alone does not clear it, moving the vocabulary into a
 data file and describing the code by what it does mechanically does. The behaviour is the same
