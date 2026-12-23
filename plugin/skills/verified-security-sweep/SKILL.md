@@ -174,6 +174,12 @@ them well; the discriminator is theirs):
 - The high/medium question: does the demonstrated result fully defeat an explicit control for
   an action with real consequences, or only weaken it? If the concrete damage cannot be
   stated, the severity is lower than it feels. Severity never exceeds the demonstrated impact.
+- For a tool with one operator and no tenants, accounts or money (an analysis pipeline, a local
+  command), the anchors move to what leaves the machine. High: a wrong result that reads as a
+  right one in output someone else relies on, data lost or overwritten, code run from an input
+  file. Medium: a wrong result a careful reader would catch, or a valid input the tool stops on.
+  Low: a wrong message or a cosmetic defect in output that stays local. Say in the brief which
+  scale applies.
 
 **Disqualifications, do not report:**
 - Anything a documented baseline control already neutralizes, unless a concrete bypass is shown.

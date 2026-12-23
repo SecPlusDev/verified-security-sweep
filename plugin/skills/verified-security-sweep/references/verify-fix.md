@@ -18,6 +18,10 @@ someone you do not know. Allowed inputs, nothing else:
 - on a second or later round, the earlier rounds' verification reports and this round's diff
   (see "When the fix needs another round")
 
+One fact about the record, so it is not reported as a problem: the index entries of the fixed
+findings stay `status: open` after the fix. The recheck log says what is fixed; `status` changes
+only by the owner's decision.
+
 Do not read the reasoning that led to the fix. You are there to reproduce it independently.
 
 Reading is the baseline; running is allowed and sometimes decisive. Make a throwaway copy of
@@ -105,7 +109,15 @@ describe('guard: <the invariant, in words>', () => {
 });
 ```
 
-Both. A guard that tests only the first half lets over-restriction through unnoticed. Name the
+Both. A guard that tests only the first half lets over-restriction through unnoticed.
+
+A guard is proven once before it is trusted. In the throwaway copy, take the fix out (or put the
+defect back) and run the guard: its attack half must fail there. A reproduction is proven by
+failing on the current code; a guard added with the fix has no such proof unless it is run
+against broken code, and an assertion that passes either way (`A and B or A`) looks exactly like
+one that works. Write the result in the report: "guard run without the fix: fails".
+
+Name the
 file after the invariant, not the bug: `org-scoping.test.ts`, not `fix-1234.test.ts`. The
 invariant survives; the issue number says nothing in six months.
 
@@ -145,7 +157,10 @@ every item of the earlier report by its number: fixed (and where), accepted (and
 disputed (and the evidence). A verdict is asked per group of findings when the change spans
 several (see "Coupled fixes"), so a `BROKEN` on one group does not hide a `CLEAN` on another.
 
-Stop when a round returns `CLEAN` or `RISK`, with the Low items listed for the owner. A fix
+Stop when a round returns `CLEAN` or `RISK`, with the Low items listed for the owner. The Low
+items of a `RISK` are then accepted by the owner, or fixed in a separate change that gets its
+own round. They are not fixed on top of the verified diff: a change made after the last verdict
+has been read by no one, and the diff that ships must be the diff a verifier saw. A fix
 that needs a fourth or fifth round because each round's new mechanism opens a new problem is a
 fix whose design is wrong, not a fix with bugs: in the measured case the rounds ended when
 several special cases were replaced by one propagation model, not when the last bug was

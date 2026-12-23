@@ -5,6 +5,14 @@ archive built by CI from the tagged commit.
 
 ## Unreleased
 
+- From the field report of 2026-12-23 (`evals/results/field-report-2026-12-23.md`), nine of
+  eleven observations adopted, the first three listed in the next entry. `sweep_status.py`: a
+  report belongs to the most specific zone that matches its slug, so a zone whose name is
+  inside another's no longer takes that zone's reports. As text: a reproduction test keeps one
+  file name from the start, since the index holds it; a verifier is told that fixed entries
+  stay `open`; the Low items of a `RISK` are accepted or fixed in a separate change with its
+  own round, never on top of the verified diff; each new guard is run once without the fix;
+  and severity anchors for a tool with one operator and no tenants.
 - Three notes from a field run of the edition without scripts, each adopted as text:
   `references/without-scripts.md` now says where "no helper script" ends (a command typed in
   the session, a loop included, is fine; a program saved to a file is not, and no command

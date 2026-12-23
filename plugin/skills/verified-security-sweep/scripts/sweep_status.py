@@ -99,8 +99,24 @@ def slug_matches(zone: str, slug: str) -> bool:
     return _is_run(a, b) or _is_run(b, a)
 
 
-def last_run(zone: str, reps: list[tuple[date, str]]) -> date | None:
-    hits = [d for d, slug in reps if slug_matches(zone, slug)]
+def owner_zone(slug: str, zones: list[str]) -> str | None:
+    """The registry zone a report slug belongs to: of the zones that match, the one with the most
+    tokens. With zones `export` and `bulk-export`, a report `bulk-export` is a run of the second
+    only; without this the shorter name takes the other zone's reports as its own."""
+    b = slug.lower().split("-")
+    # a zone whose whole name is inside the slug comes before a zone the slug is only a part of
+    inside = [z for z in zones if _is_run(z.lower().split("-"), b)]
+    if inside:
+        return max(inside, key=lambda z: len(z.split("-")))
+    around = [z for z in zones if _is_run(b, z.lower().split("-"))]
+    return min(around, key=lambda z: len(z.split("-"))) if around else None
+
+
+def last_run(zone: str, reps: list[tuple[date, str]], zones: list[str] | None = None) -> date | None:
+    hits = [
+        d for d, slug in reps
+        if slug_matches(zone, slug) and (not zones or owner_zone(slug, zones) == zone)
+    ]
     return max(hits) if hits else None
 
 
@@ -138,7 +154,7 @@ def main() -> int:
     divergent, stale = [], []
     print(f"{'zone':<34} {'declared':<12} {'from reports':<12} {'age':>5}  note")
     for r in rows:
-        derived = last_run(r["zone"], reps)
+        derived = last_run(r["zone"], reps, [x["zone"] for x in rows])
         note = []
         if derived is None and r["declared"]:
             note.append("registry declares a run but no report matches slug")
