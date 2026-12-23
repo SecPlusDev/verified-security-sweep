@@ -3,7 +3,7 @@
 All notable changes to this skill. Versions follow semver; each release attaches the `.skill`
 archive built by CI from the tagged commit.
 
-## Unreleased
+## v1.4.6 (2026-12-23)
 
 - From the field notes of 2026-12-23 (`evals/results/field-report-2026-12-23.md`), twelve of 19
   observations adopted, three of them listed in the next entry. `references/verify-fix.md`
