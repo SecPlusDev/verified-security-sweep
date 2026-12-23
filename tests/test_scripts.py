@@ -160,6 +160,19 @@ def test_last_run_matches_hyphen_token_runs_in_either_direction(audits: Path):
     assert sweep_status.last_run("superadmin", reps) is None
 
 
+def test_a_report_belongs_to_the_most_specific_zone_that_matches():
+    # From a field run (2026-12-23): zones `export` and `bulk-export`; the shorter name matched
+    # the longer zone's reports token for token and would have taken its date
+    reps = [(date(2026, 12, 20), "export"), (date(2026, 12, 22), "bulk-export"), (date(2026, 12, 23), "bulk-export-2")]
+    zones = ["export", "bulk-export"]
+    assert sweep_status.owner_zone("bulk-export", zones) == "bulk-export"
+    assert sweep_status.owner_zone("export-2", zones) == "export"
+    assert sweep_status.last_run("export", reps, zones) == date(2026, 12, 20)
+    assert sweep_status.last_run("bulk-export", reps, zones) == date(2026, 12, 23)
+    # without the list of zones the old behaviour stays
+    assert sweep_status.last_run("export", reps) == date(2026, 12, 23)
+
+
 def test_last_run_does_not_match_on_substrings_inside_tokens():
     reps = [(date(2026, 1, 15), "oauth-callbacks"), (date(2026, 1, 16), "author-pages")]
     # `auth` is a substring of both slugs but a token of neither

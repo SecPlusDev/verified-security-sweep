@@ -196,7 +196,8 @@ the "inventories that contradict" class, found in `docs/audits/` itself.
 
 One JSON object per line, one line per confirmed finding (`VERIFIED REAL`, or `OVER-RATED` at
 its verified severity), appended by the run that confirmed it and never rewritten by a later run (a later run changes `status` only, and only by the
-owner's decision). `scripts/findings.py check` validates it.
+owner's decision; the one other rewrite allowed is the path inside `reproduce` and `guard` when
+the test file was renamed, said in that run's report). `scripts/findings.py check` validates it.
 
 | Field | Content |
 |---|---|
@@ -235,7 +236,9 @@ and `CrossOrgDownload` fails on that commit while `OwnOrgDownload` passes.
 valid after the code changes.
 
 Between the sweep commit and the fix, an attack test fails by design, and a hook or a CI job
-that runs the whole suite goes red. Mark the test as ignored or expected-to-fail with the
+that runs the whole suite goes red. Give the test file its final name from the start: the
+commands in the index hold that name, and a file renamed when the fix lands turns every entry
+`inconclusive`. Mark the test as ignored or expected-to-fail with the
 finding id as the reason, and record in `reproduce` the command that runs it anyway (`cargo
 test --include-ignored`, `pytest --runxfail`, the runner's equivalent); a runner that reports
 running zero tests exits 0 like a pass, and `recheck` reads that as `inconclusive`, never as

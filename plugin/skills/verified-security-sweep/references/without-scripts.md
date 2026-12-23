@@ -44,7 +44,8 @@ repository's source extensions were not filtered out by your own command.
 ## Registry state (steps 1 and 6, in place of `sweep_status.py`)
 
 List the dated reports in `docs/audits/` (`YYYY-MM-DD-<zone-slug>.md`). For each zone slug take
-the latest date. Compare with the "last run" column of `sweep-registry.md`:
+the latest date. When one zone's name is inside another's (`export` and `bulk-export`), a report
+belongs to the longer name that matches it, not to both. Compare with the "last run" column of `sweep-registry.md`:
 
 - a registry date that differs from the latest report of that zone is a divergence: fix the
   registry, the filenames are the truth;

@@ -377,6 +377,13 @@ it, credited in SKILL.md: the severity anchors with the high/medium discriminato
 
 ## 7. Deferred
 
+- From the field report of 2026-12-23 (`evals/results/field-report-2026-12-23.md`), two items
+  not adopted, each needing a script, an evaluation and a reference changed together: a
+  recheck with nothing new read recorded as a registry line plus the log, with no report; and
+  a per-zone digest of what was closed, kept in the registry and used as the reviewer's
+  pre-read in place of every earlier report (about half of one reviewer's 190 thousand tokens
+  went on that pre-read). The second goes in only with a run that shows closed findings do
+  not come back.
 - From the field report of 2026-10-28 (`evals/results/field-report-2026-10-28.md`, section 4),
   not yet adopted; each is one occurrence from a real run with v1.4.0 and goes in when the
   text or the script is written with its test:
