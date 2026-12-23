@@ -14,7 +14,10 @@ archive built by CI from the tagged commit.
   on scope. The by-hand citation check first confirms that the report's commit exists. `sweep_status.py`: a
   report belongs to the most specific zone that matches its slug, so a zone whose name is
   inside another's no longer takes that zone's reports. As text: a reproduction test keeps one
-  file name from the start, since the index holds it; a verifier is told that fixed entries
+  file name from the start, since the index holds it, and where the runner cannot run an
+  expected failure on demand that name is outside its discovery pattern, so the suite stays
+  green (the first confirmation run for this version left a failing test where Django collects
+  it); a verifier is told that fixed entries
   stay `open`; the Low items of a `RISK` are accepted or fixed in a separate change with its
   own round, never on top of the verified diff; each new guard is run once without the fix;
   and severity anchors for a tool with one operator and no tenants.
