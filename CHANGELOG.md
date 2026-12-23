@@ -21,6 +21,11 @@ archive built by CI from the tagged commit.
   stay `open`; the Low items of a `RISK` are accepted or fixed in a separate change with its
   own round, never on top of the verified diff; each new guard is run once without the fix;
   and severity anchors for a tool with one operator and no tenants.
+- `leak_check.py` and `check_citations.py`: a CamelCase word whose only vowel is its capital
+  (`Own`) counts as a word, so a class name such as `F2ListChecksOwnProjectGuard` is a name and
+  not a long token. The second confirmation run for this version had 4 false FAIL results from
+  that one name. On random strings of the token alphabet the shape now occurs about 5 times in
+  a million at 24 characters.
 - Three notes from a field run of the edition without scripts, each adopted as text:
   `references/without-scripts.md` now says where "no helper script" ends (a command typed in
   the session, a loop included, is fine; a program saved to a file is not, and no command

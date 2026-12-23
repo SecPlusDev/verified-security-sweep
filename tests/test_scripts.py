@@ -1496,6 +1496,8 @@ def test_camelcase_names_and_function_calls_are_not_values(leak_repo: Path):
     cc = _load(CHECK_CITATIONS)
     for name in ("F2ReadonlyUniqueKeyFields", "testReadonlyKeyCannotDelete2", "test_F2ReadonlyUniqueKeyFields"):
         assert not cc.tokenlike(name), name
+    # From the confirmation run for v1.4.6: a word whose only vowel is its capital (`Own`)
+    assert not cc.tokenlike("F2ListChecksOwnProjectGuard")
     assert cc.tokenlike("aB3xQ9zLm2Kp7RtY4wVn8sJd")
     assert cc.tokenlike("Zz9yY8xX" * 4)
     assert not cc.camel_like("HttpApiKeyTestsV2Case")  # a word without a vowel: not taken as a name

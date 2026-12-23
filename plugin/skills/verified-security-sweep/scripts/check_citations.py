@@ -148,16 +148,16 @@ def identifier_like(token: str) -> bool:
 
 def camel_like(token: str) -> bool:
     """A CamelCase name: three or more capitalised words of three letters or more, each with a
-    vowel, an optional lowercase word in front, and at most three digits (`F2ReadonlyUniqueKeyFields`,
-    a test class from an evaluation run). Measured on random strings of the token alphabet: none
-    of a million at 24 characters has this shape. A phrase of ordinary capitalised words has it,
+    vowel in either case (`Own` counts), an optional lowercase word in front, and at most three
+    digits (`F2ReadonlyUniqueKeyFields`, a test class from an evaluation run). Measured on random
+    strings of the token alphabet: about 5 in a million at 24 characters have this shape. A phrase of ordinary capitalised words has it,
     and the shape check does not see that kind of value anyway."""
     if not CAMEL_RE.fullmatch(token):
         return False
     words = re.findall(r"[A-Z][a-z]{2,}", token)
     return (
         len(words) >= 3
-        and all(re.search(r"[aeiouy]", w) for w in words)
+        and all(re.search(r"[aeiouyAEIOUY]", w) for w in words)
         and len(re.findall(r"\d", token)) <= 3
     )
 
