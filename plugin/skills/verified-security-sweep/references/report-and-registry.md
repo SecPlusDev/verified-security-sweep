@@ -236,11 +236,22 @@ and `CrossOrgDownload` fails on that commit while `OwnOrgDownload` passes.
 valid after the code changes.
 
 Between the sweep commit and the fix, an attack test fails by design, and a hook or a CI job
-that runs the whole suite goes red. Give the test file its final name from the start: the
-commands in the index hold that name, and a file renamed when the fix lands turns every entry
-`inconclusive`. Mark the test as ignored or expected-to-fail with the
-finding id as the reason, and record in `reproduce` the command that runs it anyway (`cargo
-test --include-ignored`, `pytest --runxfail`, the runner's equivalent); a runner that reports
+that runs the whole suite goes red. Give the test file one name and keep it: the commands in
+the index hold that name, and a file renamed when the fix lands turns every entry
+`inconclusive`. Then keep the suite green in one of two ways, by what the runner can do:
+
+- The runner can run an ignored test on demand: mark the test as ignored or expected-to-fail
+  with the finding id as the reason, and record in `reproduce` the command that runs it anyway
+  (`cargo test --include-ignored`, `pytest --runxfail`).
+- The runner cannot (`unittest` and Django's runner report an expected failure and exit 0,
+  which a recheck would read as `fixed`): leave the test unmarked and name its file outside
+  the runner's discovery pattern (`sweep_api_keys.py`, not `test_api_keys.py`), so the suite
+  does not collect it, and record in `reproduce` the command that names the module. The file
+  keeps that name after the fix; the project adds it to its suite by importing it from a
+  collected module or by widening the pattern, and the index commands stay as they are.
+
+A failing attack test left where the suite collects it is not a third way, even with a warning
+in the hand-off: the owner's next commit turns CI red. A runner that reports
 running zero tests exits 0 like a pass, and `recheck` reads that as `inconclusive`, never as
 `fixed`. An entry whose commit is not in the clone (a squash merge, a
 rebase, a shallow clone) is reported as not verifiable here, not as wrong.
