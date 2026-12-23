@@ -2,7 +2,7 @@
   "name": "verified-security-sweep",
   "displayName": "Verified Security Sweep",
   "description": "Security review of your codebase that proves what it reports: every finding is checked on the exact code line and reproduced with a failing test, and a registry records what was reviewed, so the next review does not start from zero. To start, ask Claude: \"Do a security check of the login code before we release.\"",
-  "version": "1.4.5",
+  "version": "1.4.6",
   "author": {
     "name": "SecPlusDev",
     "url": "https://github.com/SecPlusDev"
