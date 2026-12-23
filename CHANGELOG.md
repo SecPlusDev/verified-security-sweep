@@ -5,6 +5,13 @@ archive built by CI from the tagged commit.
 
 ## Unreleased
 
+- Three notes from a field run of the edition without scripts, each adopted as text:
+  `references/without-scripts.md` now says where "no helper script" ends (a command typed in
+  the session, a loop included, is fine; a program saved to a file is not, and no command
+  decides a verdict); the recheck log written by hand now carries `where`, in the script's own
+  wordings, which the hand format had left out; and the brief's Scope is a list of paths that
+  "out of zone" is checked against, after a reviewer marked a line of the zone as outside it
+  and the verification step caught it.
 - `plugin.json` description rewritten for the directory listing, which shows it as the short
   description: it now states the result (findings checked on the line and reproduced with a
   failing test, a registry of what was reviewed) and ends with a first request to try. The

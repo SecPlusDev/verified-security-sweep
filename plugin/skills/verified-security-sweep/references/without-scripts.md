@@ -12,6 +12,13 @@ Three rules hold for the whole run:
   to stand in for one. The checks below are reading and a few read-only `git` commands. If the
   user wants the mechanical checks, they install the repository edition themselves; say so once,
   in the hand-off, and nowhere else.
+  Where the line runs: a command typed in the session to fetch or to write is fine, a loop
+  included. Printing twenty cited lines with `git show` in a loop, or appending a line to the
+  index or the log with a one-off command that gets the JSON quoting right, is typing, not a
+  script. Two things are over the line: a program saved to a file in the repository or beside
+  it, and code that decides. Whether a cited line holds what the report says, whether a snippet
+  matches, whether a command is safe to run: you decide each by reading, and no command prints
+  that verdict for you.
 - Write one line in the report's Context: `Checks: by hand (edition without scripts)`. A reader
   of the record must know which kind of check stood behind it.
 - A check done by hand is slower and easier to skip than a script that exits 1. Do each one
@@ -114,8 +121,18 @@ Before running anything, read every `reproduce` and `guard` of the open entries.
 
 Append one line per entry to `docs/audits/recheck-log.jsonl`: `date`, `commit` (`git rev-parse
 HEAD`), `dirty` (true when `git status --porcelain --untracked-files=no` prints anything), `id`,
-`result`, `reproduce_exit`, `guard_exit`. The log, not the entry's `status`, says a finding is
-fixed. Run the recheck where the project's tests run (its container, its virtual environment).
+`result`, `reproduce_exit`, `guard_exit`, `where`. The log, not the entry's `status`, says a
+finding is fixed. Run the recheck where the project's tests run (its container, its virtual
+environment).
+
+`where` says where the entry's `snippet` is in the working tree now, so a later reader can find
+the code after it moved. Search the entry's file for the snippet as fixed text
+(`grep -nF -- '<snippet>' <path>`) and write one of: `still at <path>:<N>` when it is on the
+recorded line; `now at <path>:<N>` when it is on one other line; `no longer at <location>; the
+snippet appears on lines <N, M> of <path>` when it is on several; `the code at <location>
+changed; the snippet is no longer in <path>` when it is gone; `<path> is no longer in the
+working tree` when the file is. These are the script's own wordings, so lines written by hand
+and lines written by the script read the same.
 
 ## Leak check (step 5, in place of `leak_check.py`)
 
