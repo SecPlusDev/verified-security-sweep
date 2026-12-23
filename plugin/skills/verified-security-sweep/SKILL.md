@@ -142,8 +142,13 @@ The brief must contain, verbatim or adapted:
 **Pre-read (mandatory):** the rules file, categories, specs for the zone, every previous
 report. Name the reports explicitly and say what each one closed.
 
-**Scope:** the exact files or modules, as a list of paths. Nothing outside them. "Out of zone"
-is a statement about that list: a line is out of zone only when its file is not on it.
+**Scope:** what this run reads, as a list: the paths, and the functions inside a path when the
+run reads only part of a file. Nothing outside it. Two words, two things: the zone is the
+registry row, the scope is what this run reads of it, and the scope may be smaller. "Out of
+zone" means another registry zone, so before writing it for a line, check the line's file and
+function against this list. A line of a scoped file or function needs a full candidate. A line
+of the zone that lies outside the functions asked for is still in the zone: report it as a
+candidate marked "outside the asked functions", never as out of zone.
 
 **Output per finding:**
 - Severity with calibration (below).
@@ -156,7 +161,9 @@ is a statement about that list: a line is out of zone only when its file is not 
   applicable); the absence or bypass of the mitigation that should have caught it.
 - Exploit or failure scenario in two or three sentences, with a concrete actor ("authenticated
   member of org A", "a cron that runs while a user is mid-request").
-- Fix approach in one or two sentences, citing an existing pattern in the same codebase.
+- Fix approach in one or two sentences, citing an existing pattern in the same codebase, and
+  naming the sibling paths that share the condition (the other kinds, formats, modes or roles
+  the same code handles), so the fix is asked to cover the class and not one branch.
 
 **Severity calibration** (the anchors follow Cloudflare's security-audit skill, which states
 them well; the discriminator is theirs):
@@ -223,8 +230,10 @@ is inside the zone. Only a defect of another zone (a different registry zone, no
 severity or class) is left unverdicted: it goes in the refused section with the disposition
 "out of zone: proposed sweep of <zone>", with its `file:line`, and again in the hand-off as that
 proposal. It does not count in this zone's yield. Check every "out of zone" a reviewer hands
-back against the brief's list of paths before accepting it: a reviewer marks a line out of zone
+back against the brief's Scope list before accepting it: a reviewer marks a line out of zone
 by impression, and a line whose file is on the list is a candidate that still needs its verdict.
+A line of the zone that the run saw but was not asked to read gets `NEEDS DEEPER REVIEW`, and
+is the first thing in the scope of the zone's next run.
 
 For every `VERIFIED REAL`, write the reproduction: a test that fails on the current code and
 would pass once the defect is fixed, at the lowest layer that runs here with the project's own
@@ -262,7 +271,7 @@ hand-written masking): open the file when you must, and compare values only thro
 lengths or shapes computed by a script. Run it again until it exits 0. Then run `python3
 ${CLAUDE_SKILL_DIR}/scripts/check_report.py <report>`: it checks that every section is there,
 that every verification row carries one of the four verdicts, that every refused entry names its
-disposition, and that no `file:line` inside the zone's scope is cited only in the hand-off. A
+disposition, and that no `file:line` inside the run's scope (any file the run read) is cited only in the hand-off. A
 lead it flags is a candidate of this zone: give it a verdict or a disposition, do not reword the
 hand-off. Run it again until it exits 0.
 

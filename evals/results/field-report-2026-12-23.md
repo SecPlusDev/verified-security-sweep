@@ -1,45 +1,73 @@
-# Field report, 2026-12-23: sweep, fixes and verification on a local analysis tool
+# Field notes, 2026-12-23: one day of use on a local analysis tool, 19 observations
 
-A report from a session that used the skill on a private project: a local analysis tool with one
-operator, no accounts and no tenants. The session ran the edition without scripts for part of
-the work. It ran a sweep, wrote fixes, had them verified in two rounds by different verifiers,
-and rechecked three zones fixed the day before. The project, its zones and its findings are not
-named here. The report is the session's own account, summarized; the full verification result
-was still pending when it was written.
+Notes from a session that used the skill for a day on a private project: a local analysis tool
+with one user and no server, whose product is figures and files. The session used the edition
+without scripts, every check done by hand. The project, its zones and its findings are not named
+here; the notes are the session's own, summarized, with what was done about each.
 
-## What held, in the session's words
+## What was run
 
-- The six-field gate removed a candidate the session would have reported as Medium the day
-  before: the reviewer filled in the actor honestly (the operator himself), and the refusal
-  followed.
-- "Never the same verifier in round two": round 2 found that a round-1 problem had been moved,
-  not fixed. The first verifier would not have looked there.
-- The verdict per group in verify-fix: one group came back `BROKEN` and did not hide the other
-  seven.
-- Run or read on every claim: both verifiers kept to it.
+| Run | Result |
+|---|---|
+| Recheck of 18 earlier findings | 16 fixed, 2 open by the owner's decision |
+| Sweep of one zone | 5 confirmed of 11 candidates |
+| Verify-fix on the fixes, two rounds, different verifiers | round 1 `BROKEN` on one group of eight, round 2 `RISK` |
+| Second sweep of the same zone, on the fixed code | 4 confirmed of 9 candidates |
 
-## Where the text left a choice, and what was done
+Two of the four findings of the second sweep were in a change nobody had verified: the Low
+items of round 2, fixed after the last verdict. One was a sibling of a finding the two rounds had
+called fixed, on another branch of the same function.
+
+Cost, per fresh-context reader: about 191 thousand tokens for the first sweep (a whole file),
+about 203 thousand for the second (a few functions of it), 175 and 115 thousand for the two
+verifiers. The scope shrank between the sweeps and the cost did not; both reviewers said they did
+the pre-read of older reports by search, not in full.
+
+## The 19 observations
 
 | # | Observation | Outcome |
 |---|---|---|
-| 1 | "No helper script" in the edition without scripts does not say whether a `git show` loop or a line appended with inline code breaks it | Adopted as text (`references/without-scripts.md`) |
-| 2 | Reproduction tests were renamed when the fix landed; the commands in the index hold the file name, so every entry became `inconclusive`, and the session rewrote the commands against the "never rewritten" rule | Adopted as text: the final name from the start, and the renamed path as the one allowed rewrite |
-| 3 | A verifier reported `status: open` on fixed entries as a problem; it had only the diff and the finding | Adopted as text: one line in the verifier's inputs |
-| 4 | A reviewer marked a line as out of zone when its file was wholly in the zone; caught at verification | Adopted as text: Scope is a list of paths, checked before accepting "out of zone" |
-| 5 | Rechecking three fixed zones produced three reports with empty tables that say nothing the log does not | Deferred, below |
-| 6 | One zone's name was a token run of another's; matching by hand noticed, `sweep_status.py` would have taken the wrong report | Fixed in the script with a test; said in the hand procedure |
-| 7 | The recheck log written by hand has no `where` | Adopted as text |
-| 8 | After a `RISK`, the session fixed the five Low items and verified nothing after; the last change was read by no one | Adopted as text: Low items are accepted or fixed in a separate change with its own round |
-| 9 | A guard test written with a fix had an assertion that passed either way; the session caught it by reading | Adopted as text: each new guard is run once without the fix |
-| 10 | The severity anchors speak of tenants, authentication and money; for a local tool the session wrote its own scale in the brief | Adopted as text: a second set of anchors, by what leaves the machine |
-| 11 | Cost: about 190 thousand tokens for one sweep reviewer, 175 and 115 thousand for the two verifiers; almost half of the first went on pre-reading old reports, which the reviewer said it did by search, not in full | Deferred, below |
+| 1 | Verify-fix checks the instance, not the class: a fix held through two rounds and the same defect stood on a sibling branch ten lines above | Adopted as text: a step before blast radius, a line in the output, siblings named in the sweep's fix approach |
+| 2 | Nothing says what happens after a `RISK`; the Low items were fixed and shipped unread | Adopted as text |
+| 3 | A guard added with a fix has no proof of its own; one held an assertion that passed either way | Adopted as text: run once without the fix |
+| 4 | "No helper script" does not say whether a one-off read-only command is one | Adopted as text |
+| 5 | Reproduction files renamed at the fix made every index entry `inconclusive` | Adopted as text: one name from the start |
+| 6 | `status: open` after a fix read as a defect to the verifier | Adopted as text |
+| 7 | "Zone" and "scope" are one word for two things; lines of the zone outside the asked functions went to "out of zone" | Adopted as text: zone is the registry row, scope is what the run reads |
+| 8 | "Out of zone" judged by impression | Adopted as text: checked against the Scope list |
+| 9 | A zone slug that is inside another's | Fixed in `sweep_status.py` with a test |
+| 10 | `FALSE POSITIVE` is the wrong name for a true candidate with no adversary; four that day | Deferred: a fifth verdict |
+| 11 | The six-field gate does not fit a defect of labels (an output that says more than its predicate supports); the session was inconsistent and the text allowed it | Deferred: a second form of the gate |
+| 12 | A reproduction on input set by hand inside the test reads "ran, fails as expected" like any other | Deferred: a third proof status |
+| 13 | Findings kept open by the owner until a named event are rechecked at every run | Deferred: a status `deferred` with `until` |
+| 14 | Severity anchors assume tenants, logins and money | Adopted as text: anchors for a tool with one operator |
+| 15 | The reviewer's cost is fixed, not proportional to the scope | Deferred: a per-zone digest as the pre-read |
+| 16 | A recheck with nothing read still needs a report | Deferred |
+| 17 | The log written by hand loses `where` | Adopted as text |
+| 18 | Nothing checks the `Commit:` line; a wrong hash was written and corrected by the author | Adopted as text for the by-hand edition; with the scripts, `check_citations.py` already says when the commit is not in the clone |
+| 19 | The yield has an unclear denominator, and a second run on the same day does not fit the registry cell | Deferred, with 10 |
 
-## Deferred, and why
+## What the session said should stay
 
-- **A recheck with nothing new read as a registry line plus the log, with no report (5).** The
-  filenames of the reports are what `sweep_status.py` derives "last run" from, and evals 6 and 7 grade
-  a recheck run. The change touches the script, the evaluation and the reference together.
-- **A per-zone digest in the registry as the pre-read (11).** The largest cost in the report,
-  and the change with the most risk: the brief's "anything closed in a previous report" rests
-  on the reviewer having read those reports. It goes in with a measured run that shows the
-  digest does not bring back closed findings.
+The six-field gate (it removed a candidate that would have been a Medium the day before); never
+the same verifier for the next round (round 2 caught a round-1 problem that had only moved); a
+verdict per group (one `BROKEN` did not hide seven others); run or read on every claim; recheck
+with the guard first (no `inconclusive` was taken for `fixed`).
+
+## Deferred, as one design
+
+Seven observations change the vocabulary of the record or the script that reads it, and they
+depend on each other, so they go in together as a minor version with its own evaluation round:
+
+- **Verdicts and yield (10, 19).** A verdict for a true candidate with no adversary, outside the
+  yield, with the denominator defined as candidates that passed the gate.
+- **The gate for labels (11).** Who is misled, by which output, towards which decision, and which
+  control should have prevented it.
+- **Proof status (12).** "Ran on simulated input", with what was set by hand, and a ceiling on
+  the severity it can carry alone.
+- **Status (13).** `deferred` with `until`, listed apart by the recheck and not run.
+- **Cost and paperwork (15, 16).** A per-zone digest of what was closed as the only mandatory
+  pre-read, and a recheck with nothing read as a registry line plus the log.
+
+Each touches `check_report.py`, `findings.py` or `sweep_status.py`, the references and the
+evaluations at once. The digest also needs a run that shows closed findings do not come back.
