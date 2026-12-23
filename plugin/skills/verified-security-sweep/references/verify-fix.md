@@ -1,6 +1,6 @@
 # Verifying a fix adversarially
 
-Contents: Fresh context is the method; Step 1 blast radius; Step 2 over-restriction; Step 3 collateral regressions; Step 4 invariants covering the touched area; Step 5 propose the guard; Output; Verdict calibration; When the fix needs another round; Coupled fixes; What this does not do; A note on silent CI.
+Contents: Fresh context is the method; Before the steps: the class, not the instance; Step 1 blast radius; Step 2 over-restriction; Step 3 collateral regressions; Step 4 invariants covering the touched area; Step 5 propose the guard; Output; Verdict calibration; When the fix needs another round; Coupled fixes; What this does not do; A note on silent CI.
 
 Run this after a fix is written and before it is committed. The question is not "is the finding
 resolved?"; the answer to that is always yes, because whoever wrote the fix is checking their own
@@ -18,6 +18,10 @@ someone you do not know. Allowed inputs, nothing else:
 - on a second or later round, the earlier rounds' verification reports and this round's diff
   (see "When the fix needs another round")
 
+One fact about the record, so it is not reported as a problem: the index entries of the fixed
+findings stay `status: open` after the fix. The recheck log says what is fixed; `status` changes
+only by the owner's decision.
+
 Do not read the reasoning that led to the fix. You are there to reproduce it independently.
 
 Reading is the baseline; running is allowed and sometimes decisive. Make a throwaway copy of
@@ -27,6 +31,18 @@ it was **run** (with the command and the result) or **read**; a claim marked nei
 guess. In the one measured case, a read-only first round's predictions held, and rounds two to
 five found their most important problems only by running: an hour of lossy traffic in a copy
 showed a retry cap losing frames on a stable connection that no reading would have predicted.
+
+## Before the steps: the class, not the instance
+
+State in one sentence the condition the fix removes ("a ratio with an empty
+denominator reads as a perfect score"), without the names of the branch it was found on. Then look for the same
+shape on the other paths the code handles: the other kinds, formats, modes,
+roles, the neighbouring branches of the same function first. A fix is written against the line
+the finding cites, and the diff shows only that line, so nothing else in these inputs sends
+you to its siblings. In the measured case a fix held through two rounds and a second sweep found
+the same defect ten lines above it, on another branch of the same function. An unfixed sibling
+is reported with its `file:line` and makes the verdict at least `RISK`; when it has the
+severity of the original, `BROKEN`.
 
 ## Step 1: blast radius
 
@@ -105,7 +121,15 @@ describe('guard: <the invariant, in words>', () => {
 });
 ```
 
-Both. A guard that tests only the first half lets over-restriction through unnoticed. Name the
+Both. A guard that tests only the first half lets over-restriction through unnoticed.
+
+A guard is proven once before it is trusted. In the throwaway copy, take the fix out (or put the
+defect back) and run the guard: its attack half must fail there. A reproduction is proven by
+failing on the current code; a guard added with the fix has no such proof unless it is run
+against broken code, and an assertion that passes either way (`A and B or A`) looks exactly like
+one that works. Write the result in the report: "guard run without the fix: fails".
+
+Name the
 file after the invariant, not the bug: `org-scoping.test.ts`, not `fix-1234.test.ts`. The
 invariant survives; the issue number says nothing in six months.
 
@@ -114,6 +138,8 @@ invariant survives; the issue number says nothing in six months.
 Short, in this order, no preamble (the author knows what they wrote):
 
 - **Verdict:** `CLEAN` / `RISK` / `BROKEN`
+- **Siblings of the fixed condition:** the condition in one sentence, the paths searched, and
+  each unfixed sibling as `file:line`, or "none found"
 - **Unverified callers:** `file:line` list, or "none"
 - **Over-restriction:** the legitimate path that may be blocked, named by the code that walks
   it (`file:line` of the caller, view or spec), or "not applicable"
@@ -145,7 +171,10 @@ every item of the earlier report by its number: fixed (and where), accepted (and
 disputed (and the evidence). A verdict is asked per group of findings when the change spans
 several (see "Coupled fixes"), so a `BROKEN` on one group does not hide a `CLEAN` on another.
 
-Stop when a round returns `CLEAN` or `RISK`, with the Low items listed for the owner. A fix
+Stop when a round returns `CLEAN` or `RISK`, with the Low items listed for the owner. The Low
+items of a `RISK` are then accepted by the owner, or fixed in a separate change that gets its
+own round. They are not fixed on top of the verified diff: a change made after the last verdict
+has been read by no one, and the diff that ships must be the diff a verifier saw. A fix
 that needs a fourth or fifth round because each round's new mechanism opens a new problem is a
 fix whose design is wrong, not a fix with bugs: in the measured case the rounds ended when
 several special cases were replaced by one propagation model, not when the last bug was
