@@ -1,6 +1,6 @@
 # Verifying a fix adversarially
 
-Contents: Fresh context is the method; Step 1 blast radius; Step 2 over-restriction; Step 3 collateral regressions; Step 4 invariants covering the touched area; Step 5 propose the guard; Output; Verdict calibration; When the fix needs another round; Coupled fixes; What this does not do; A note on silent CI.
+Contents: Fresh context is the method; Before the steps: the class, not the instance; Step 1 blast radius; Step 2 over-restriction; Step 3 collateral regressions; Step 4 invariants covering the touched area; Step 5 propose the guard; Output; Verdict calibration; When the fix needs another round; Coupled fixes; What this does not do; A note on silent CI.
 
 Run this after a fix is written and before it is committed. The question is not "is the finding
 resolved?"; the answer to that is always yes, because whoever wrote the fix is checking their own
@@ -31,6 +31,18 @@ it was **run** (with the command and the result) or **read**; a claim marked nei
 guess. In the one measured case, a read-only first round's predictions held, and rounds two to
 five found their most important problems only by running: an hour of lossy traffic in a copy
 showed a retry cap losing frames on a stable connection that no reading would have predicted.
+
+## Before the steps: the class, not the instance
+
+State in one sentence the condition the fix removes ("a ratio with an empty
+denominator reads as a perfect score"), without the names of the branch it was found on. Then look for the same
+shape on the other paths the code handles: the other kinds, formats, modes,
+roles, the neighbouring branches of the same function first. A fix is written against the line
+the finding cites, and the diff shows only that line, so nothing else in these inputs sends
+you to its siblings. In the measured case a fix held through two rounds and a second sweep found
+the same defect ten lines above it, on another branch of the same function. An unfixed sibling
+is reported with its `file:line` and makes the verdict at least `RISK`; when it has the
+severity of the original, `BROKEN`.
 
 ## Step 1: blast radius
 
@@ -126,6 +138,8 @@ invariant survives; the issue number says nothing in six months.
 Short, in this order, no preamble (the author knows what they wrote):
 
 - **Verdict:** `CLEAN` / `RISK` / `BROKEN`
+- **Siblings of the fixed condition:** the condition in one sentence, the paths searched, and
+  each unfixed sibling as `file:line`, or "none found"
 - **Unverified callers:** `file:line` list, or "none"
 - **Over-restriction:** the legitimate path that may be blocked, named by the code that walks
   it (`file:line` of the caller, view or spec), or "not applicable"

@@ -57,7 +57,9 @@ belongs to the longer name that matches it, not to both. Compare with the "last 
 For every `path:line` in the report, the evidence chains included:
 
 1. Take the commit from the report's Context (`Commit: <id>`, or `at <id>` on an external
-   review). Read the line at that commit, not in the working tree: `git show <commit>:<path>`
+   review). Check that it exists before reading anything at it: `git cat-file -e <id>^{commit}`
+   prints nothing when it does. A mistyped id is otherwise found only when a later reader cannot
+   open the cited lines. Read the line at that commit, not in the working tree: `git show <commit>:<path>`
    and go to line N. Once the code moves, a working-tree line can hold unrelated code.
 2. The line must hold the code the report describes. A blank line, a comment, or a different
    statement is a wrong citation: correct the line number, or drop the claim if the code is not
@@ -82,7 +84,7 @@ Read the finished report once against this list; any miss is fixed before the re
   `VERIFIED REAL`, `FALSE POSITIVE`, `OVER-RATED`, `NEEDS DEEPER REVIEW`.
 - Every refused entry has a disposition: the lens that refused it, "out of zone: proposed sweep
   of <zone>", or "decision pending".
-- No `path:line` inside the zone's scope is cited only in the Hand-off. A line of the zone that
+- No `path:line` inside the run's scope (any file the run read) is cited only in the Hand-off. A line of the zone that
   appears there and nowhere in Verification is a candidate that never got a verdict.
 - An external review has `External review: yes` with the commit and a permalink base URL in
   Context.

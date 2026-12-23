@@ -5,8 +5,13 @@ archive built by CI from the tagged commit.
 
 ## Unreleased
 
-- From the field report of 2026-12-23 (`evals/results/field-report-2026-12-23.md`), nine of
-  eleven observations adopted, the first three listed in the next entry. `sweep_status.py`: a
+- From the field notes of 2026-12-23 (`evals/results/field-report-2026-12-23.md`), twelve of 19
+  observations adopted, three of them listed in the next entry. `references/verify-fix.md`
+  gains a step before blast radius, the class, not the instance: the verifier states the fixed
+  condition in one sentence and looks for it on sibling paths, after a fix held through two
+  rounds while the same defect stood ten lines above it; an unfixed sibling is at least `RISK`.
+  "Zone" is the registry row and "scope" what a run reads of it, and the shape rule is written
+  on scope. The by-hand citation check first confirms that the report's commit exists. `sweep_status.py`: a
   report belongs to the most specific zone that matches its slug, so a zone whose name is
   inside another's no longer takes that zone's reports. As text: a reproduction test keeps one
   file name from the start, since the index holds it; a verifier is told that fixed entries
