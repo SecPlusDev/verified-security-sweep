@@ -142,7 +142,8 @@ The brief must contain, verbatim or adapted:
 **Pre-read (mandatory):** the rules file, categories, specs for the zone, every previous
 report. Name the reports explicitly and say what each one closed.
 
-**Scope:** the exact files or modules. Nothing outside them.
+**Scope:** the exact files or modules, as a list of paths. Nothing outside them. "Out of zone"
+is a statement about that list: a line is out of zone only when its file is not on it.
 
 **Output per finding:**
 - Severity with calibration (below).
@@ -215,7 +216,9 @@ one of these four verdicts; "no verdict" is not one of them, and a candidate you
 is inside the zone. Only a defect of another zone (a different registry zone, not a different
 severity or class) is left unverdicted: it goes in the refused section with the disposition
 "out of zone: proposed sweep of <zone>", with its `file:line`, and again in the hand-off as that
-proposal. It does not count in this zone's yield.
+proposal. It does not count in this zone's yield. Check every "out of zone" a reviewer hands
+back against the brief's list of paths before accepting it: a reviewer marks a line out of zone
+by impression, and a line whose file is on the list is a candidate that still needs its verdict.
 
 For every `VERIFIED REAL`, write the reproduction: a test that fails on the current code and
 would pass once the defect is fixed, at the lowest layer that runs here with the project's own
