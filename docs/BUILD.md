@@ -219,8 +219,17 @@ README (install). Those words are what a security review skill is about, so no p
 removing them removes the skill, and undoing the text means staying on v1.4.0. The rule's own
 remedy is an appeal that says why the plugin needs the text; one was sent on 11 December,
 marked "This isn't a violation", with the flagged files explained one by one. A new commit on
-`directory` replaces the version and closes the appeal, so that branch stays as it is until
-the appeal is answered.
+`directory` replaces the version and closes the appeal, so that branch stayed as it was until
+the appeal was answered.
+
+The answer came on 23 December, twelve days later: "We looked again and overturned the decision
+for this version." The plugin page showed it published the same day, the first update to go
+live since v1.4.0 on 16 October. What the three refusals have in common: each came from an
+automatic rule, on a commit an earlier run of the checks had passed or on its unchanged text,
+and none was seen by a reviewer until the appeal. A version that waits is re-checked against
+the rules of the day, so the next update may need the same appeal; the statement that worked
+explained each flagged file in one or two sentences and linked the files, the build script
+and the evaluation result.
 
 Reading of the October probes: the rule reacts to code that visibly identifies passwords, keys and tokens, whether or
 not it reads any; vocabulary in comments alone does not clear it, moving the vocabulary into a
@@ -389,7 +398,8 @@ it, credited in SKILL.md: the severity anchors with the high/medium discriminato
   directory rank 1,005. The largest install path is the directory's own suggestion in chat
   (110), then the plugin page (102) and the desktop app's plugin browser (52). Through 27
   November, still on v1.4.0: 776 installs, 91 accounts active in 28 days, 305 uses in 30 days,
-  directory rank 884.
+  directory rank 884. Through 21 December, the last figures on v1.4.0: 892 installs, 78 accounts
+  active in 28 days, 195 uses in 30 days, directory rank 1,261, 0 errors in 146,924 loads.
 - A separate skill for mechanical guards, for people who build rather than verify. Until then
   `references/verify-fix.md` holds the base pattern.
 - `sweep_status.py` aggregating the calibration columns of the verification table.

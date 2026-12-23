@@ -220,10 +220,10 @@ by `.github/scripts/build_directory_edition.py`): Claude does every check by han
 `references/without-scripts.md`, and the report says so; on the planted-defects evaluation it
 passed the same 9 checks as the full edition (`evals/results/directory-edition-2026-11-29.md`). The
 [releases](https://github.com/SecPlusDev/verified-security-sweep/releases) and this repository
-carry the full edition, with the six scripts that make those checks mechanical. As of 11
-December 2026 the directory still serves v1.4.0 (published 16 October, with five scripts,
-from before the rule); v1.4.1 to v1.4.5 never went live, each stopped by an automatic rule
-before a reviewer saw it, and an appeal for v1.4.5 is open (`docs/BUILD.md`, "Directory
+carry the full edition, with the six scripts that make those checks mechanical. Since 23
+December 2026 the directory serves v1.4.5, the directory edition, published after an appeal;
+before that it served v1.4.0 from 16 October, and v1.4.1 to v1.4.4 never went live, each
+stopped by an automatic rule before a reviewer saw it (`docs/BUILD.md`, "Directory
 policy, measured"). To run the full current version in Claude Code without installing it, from a clone:
 
 ```bash
