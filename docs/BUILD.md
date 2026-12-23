@@ -231,6 +231,12 @@ the rules of the day, so the next update may need the same appeal; the statement
 explained each flagged file in one or two sentences and linked the files, the build script
 and the evaluation result.
 
+The listing icon, submitted on 13 October, was never reviewed: by 23 December its status was
+"Expired" and the image deleted, so the directory showed the first letter of the name. It was
+uploaded again that day and waits for review. The listing's display name and short description
+follow `plugin.json` of the live version; the other listing fields were read once, at
+submission.
+
 Reading of the October probes: the rule reacts to code that visibly identifies passwords, keys and tokens, whether or
 not it reads any; vocabulary in comments alone does not clear it, moving the vocabulary into a
 data file and describing the code by what it does mechanically does. The behaviour is the same

@@ -3,6 +3,14 @@
 All notable changes to this skill. Versions follow semver; each release attaches the `.skill`
 archive built by CI from the tagged commit.
 
+## Unreleased
+
+- `plugin.json` description rewritten for the directory listing, which shows it as the short
+  description: it now states the result (findings checked on the line and reproduced with a
+  failing test, a registry of what was reviewed) and ends with a first request to try. The
+  directory ranks plugins by accounts that used them in the last 30 days, and through 21
+  December 185 of 884 accounts that installed this one had used it at least once.
+
 ## v1.4.5 (2026-12-08)
 
 - `references/stack-probes.md` is now `references/stack-probes.txt`, same content. On 7 December
