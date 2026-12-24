@@ -359,6 +359,7 @@ Versions and digests remain verifiable; the cited development commits do not res
 | v1.4.3 | `327eeaa3fa1e5a0103f115f6120872a585b7c261a0c785473130ba311265cdd5` |
 | v1.4.4 | `b7cffcec42bee0f605c851198166afc168ac10652faa5a6a54855629da8ad2f0` |
 | v1.4.5 | `a28862a612458271443463ef6477fab607f50d744eeb1efbca4daa0e8c4ef3d1` |
+| v1.4.6 | `91010c907701ef63f0f55ba5f44f5bc993ba31dd16e43b54f619841acd092ef5` |
 
 ### Related work, read
 
