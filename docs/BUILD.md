@@ -231,6 +231,13 @@ the rules of the day, so the next update may need the same appeal; the statement
 explained each flagged file in one or two sentences and linked the files, the build script
 and the evaluation result.
 
+v1.4.6 (`directory` at `efab82c`) was refused the day it was pushed, 23 December, by the same
+rule and on the same five files, as expected: it changes the text of four of them. An appeal
+went on 24 December (case `CASE-890385EC`), on the model of the first: "This isn't a
+violation", each flagged file in one or two sentences, and four links (the comparison between
+the live commit and the new one, the build script, the confirmation runs, the changelog). Until
+it is answered the directory serves v1.4.5 and `directory` stays at `efab82c`.
+
 The listing icon, submitted on 13 October, was never reviewed: by 23 December its status was
 "Expired" and the image deleted, so the directory showed the first letter of the name. It was
 uploaded again that day and waits for review. The listing's display name and short description
