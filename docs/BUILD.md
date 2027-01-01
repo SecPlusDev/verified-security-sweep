@@ -235,8 +235,11 @@ v1.4.6 (`directory` at `efab82c`) was refused the day it was pushed, 23 December
 rule and on the same five files, as expected: it changes the text of four of them. An appeal
 went on 24 December (case `CASE-890385EC`), on the model of the first: "This isn't a
 violation", each flagged file in one or two sentences, and four links (the comparison between
-the live commit and the new one, the build script, the confirmation runs, the changelog). Until
-it is answered the directory serves v1.4.5 and `directory` stays at `efab82c`.
+the live commit and the new one, the build script, the confirmation runs, the changelog). The
+answer came on 1 January 2027, eight days later, in the words of the first: "We looked again and
+overturned the decision for this version." The plugin page showed it published the same day.
+Two versions in a row went live this way, so an appeal is the expected cost of any version
+that changes text, and versions are better released less often and fuller.
 
 The listing icon, submitted on 13 October, was never reviewed: by 23 December its status was
 "Expired" and the image deleted, so the directory showed the first letter of the name. It was
@@ -423,7 +426,10 @@ it, credited in SKILL.md: the severity anchors with the high/medium discriminato
   (110), then the plugin page (102) and the desktop app's plugin browser (52). Through 27
   November, still on v1.4.0: 776 installs, 91 accounts active in 28 days, 305 uses in 30 days,
   directory rank 884. Through 21 December, the last figures on v1.4.0: 892 installs, 78 accounts
-  active in 28 days, 195 uses in 30 days, directory rank 1,261, 0 errors in 146,924 loads.
+  active in 28 days, 195 uses in 30 days, directory rank 1,261, 0 errors in 146,924 loads. Through 30 December, one week on v1.4.5: 921
+  installs, 81 accounts active in 28 days, 196 uses in 30 days, directory rank 1,476, 0 errors
+  in 163,415 loads. Accounts and uses held while the rank fell 215 places, so the rank moved
+  with the directory around it.
 - A separate skill for mechanical guards, for people who build rather than verify. Until then
   `references/verify-fix.md` holds the base pattern.
 - `sweep_status.py` aggregating the calibration columns of the verification table.
